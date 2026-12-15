@@ -22,4 +22,10 @@
     <ProjectReference Include="..\..\src\CDCalc.Core\CDCalc.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="testfiles\test-cart-1.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

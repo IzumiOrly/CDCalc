@@ -1,13 +1,20 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace CDCalc.Core
 {
     public record Item
     {
+        
+        [JsonInclude]
         private int Id { get; init; }
+        
+        [JsonInclude]
         private string Name { get; init; }
+        
+        [JsonInclude]
         private float Price { get; init; }
 
         public Item(int id, string name, float price)
