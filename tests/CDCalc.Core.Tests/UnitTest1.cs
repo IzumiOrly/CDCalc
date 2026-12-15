@@ -12,24 +12,24 @@ using Xunit.Abstractions;
 public class UnitTest1
 {
     private readonly ITestOutputHelper _outputHelper;
-
+    private readonly Cart cart;
     public UnitTest1(ITestOutputHelper outputHelper)
     {
         _outputHelper = outputHelper;
+        cart = LoadCart();
     }
 
-    [Fact]
-    public void Test1()
+    private Cart LoadCart()
     {
         var filepath = Path.Combine(AppContext.BaseDirectory, "testfiles/test-cart-1.json");
         
         Assert.True(File.Exists(filepath), $"Test data file not found at: {filepath}");
 
-        Cart? cart;
+        Cart? c;
         try
         {
             var json = File.ReadAllText(filepath);
-            cart = JsonSerializer.Deserialize<Cart>(json, JsonSerializerOptions.Web);
+            c = JsonSerializer.Deserialize<Cart>(json, JsonSerializerOptions.Web);
         }
         catch (JsonException ex)
         {
@@ -37,8 +37,14 @@ public class UnitTest1
             throw; 
         }
 
-        Assert.NotNull(cart);
+        Assert.NotNull(c);
+        return c;
+    }
 
+    [Fact]
+    public void SumCartsTest()
+    {
+        
         var carts = new List<Cart> { cart };
         var calculator = new Calculator();
         var total = calculator.SumCarts(carts);
@@ -46,6 +52,17 @@ public class UnitTest1
         _outputHelper.WriteLine($"Total: {total}");
         
         Assert.True(total >= 0);
+    }
+
+    [Fact]
+    public void ModelsAreAppliedTest()
+    {
+        Assert.NotNull(cart);
+        Assert.Equal(typeof(Cart), cart.GetType());
+        _outputHelper.WriteLine($"Cart is {cart.GetType()}");
+        var item = cart.GetItems().First();
+        Assert.Equal(typeof(Item), item.GetType());
+        _outputHelper.WriteLine($"Item is {item.GetType()}");
     }
 }
 
