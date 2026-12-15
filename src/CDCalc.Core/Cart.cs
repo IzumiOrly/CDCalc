@@ -15,7 +15,7 @@ namespace CDCalc.Core
         private IReadOnlyList<Item> Items { get; init; }
         
         [JsonInclude]
-        private float Total;
+        private float Total { get; init; }
 
         public Cart(int id, IReadOnlyList<Item> items)
         {
