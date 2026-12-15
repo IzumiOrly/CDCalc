@@ -6,7 +6,7 @@ using Microsoft.VisualBasic;
 
 namespace CDCalc.Core
 {
-    public record Cart
+    public readonly record struct Cart
     {
         [JsonInclude]
         private int Id { get; init; }

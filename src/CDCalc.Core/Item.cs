@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 
 namespace CDCalc.Core
 {
-    public record Item
+    public readonly record struct Item
     {
         
         [JsonInclude]
