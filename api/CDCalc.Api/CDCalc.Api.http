@@ -1,0 +1,6 @@
+@CDCalc.Api_HostAddress = http://localhost:5286
+
+GET {{CDCalc.Api_HostAddress}}/endpoint-here/
+Accept: application/json
+
+###

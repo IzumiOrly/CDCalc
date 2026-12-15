@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/api/">
+    <Project Path="api/CDCalc.Api/CDCalc.Api.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CDCalc.Core.Tests/CDCalc.Core.Tests.csproj" />
   </Folder>
