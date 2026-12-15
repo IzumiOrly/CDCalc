@@ -6,9 +6,31 @@ namespace CDCalc.Core
 {
     public record Item
     {
-        int id { get; init; }
-        string name { get; init; }
-        float price { get; init; }
+        private int Id { get; init; }
+        private string Name { get; init; }
+        private float Price { get; init; }
 
+        public Item(int id, string name, float price)
+        {
+            this.Id = id;
+            this.Name = name;
+            this.Price = price;
+        }
+        
+        public int GetId()
+        {
+            return Id;
+        }
+
+        public string GetName()
+        {
+            return Name;
+        }
+
+        public float GetPrice()
+        {
+            return Price;
+        }
+        
     }
 }
