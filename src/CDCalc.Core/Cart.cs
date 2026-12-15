@@ -9,15 +9,24 @@ namespace CDCalc.Core
     public record Cart
     {
         [JsonInclude]
+        private int Id { get; init; }
+
+        [JsonInclude]
         private IReadOnlyList<Item> Items { get; init; }
         
         [JsonInclude]
         private float Total;
 
-        public Cart(IReadOnlyList<Item>  items)
+        public Cart(int id, IReadOnlyList<Item> items)
         {
+            Id = id;
             Items = items;
-            Total = Items.Sum(Items => Items.GetPrice());
+            Total = Items.Sum(item => item.GetPrice());
+        }
+
+        public int GetId()
+        {
+            return Id;
         }
 
         public IReadOnlyList<Item> GetItems()

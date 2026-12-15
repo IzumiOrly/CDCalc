@@ -1,0 +1,20 @@
+{
+  "id": 2,
+  "items": [
+    {
+      "id": 101,
+      "name": "Wireless Mechanical Keyboard",
+      "price": 19.99
+    },
+    {
+      "id": 204,
+      "name": "Ergonomic Vertical Mouse",
+      "price": 59.5
+    },
+    {
+      "id": 312,
+      "name": "USB-C Multiport Hub",
+      "price": 95
+    }
+  ]
+}

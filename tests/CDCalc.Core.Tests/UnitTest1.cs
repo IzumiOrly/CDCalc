@@ -12,44 +12,61 @@ using Xunit.Abstractions;
 public class UnitTest1
 {
     private readonly ITestOutputHelper _outputHelper;
-    private readonly Cart cart;
+    private readonly IReadOnlyList<Cart> carts;
     public UnitTest1(ITestOutputHelper outputHelper)
     {
         _outputHelper = outputHelper;
-        cart = LoadCart();
+        carts = LoadCarts();
     }
 
-    private Cart LoadCart()
+    private IReadOnlyList<Cart> LoadCarts()
     {
-        var filepath = Path.Combine(AppContext.BaseDirectory, "testfiles/test-cart-1.json");
-        
-        Assert.True(File.Exists(filepath), $"Test data file not found at: {filepath}");
+        var directoryPath = Path.Combine(AppContext.BaseDirectory, "testfiles");
 
-        Cart? c;
-        try
+        Assert.True(Directory.Exists(directoryPath), $"Test data directory not found at: {directoryPath}");
+
+        var filepaths = Directory.EnumerateFiles(directoryPath, "*.json", SearchOption.TopDirectoryOnly)
+            .OrderBy(path => path, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        Assert.NotEmpty(filepaths);
+
+        var carts = new List<Cart>(filepaths.Count);
+
+        foreach (var filepath in filepaths)
         {
-            var json = File.ReadAllText(filepath);
-            c = JsonSerializer.Deserialize<Cart>(json, JsonSerializerOptions.Web);
-        }
-        catch (JsonException ex)
-        {
-            _outputHelper.WriteLine($"JSON parsing failed at line {ex.LineNumber}: {ex.Message}");
-            throw; 
+            Cart? c;
+            try
+            {
+                var json = File.ReadAllText(filepath);
+                c = JsonSerializer.Deserialize<Cart>(json, JsonSerializerOptions.Web);
+            }
+            catch (JsonException ex)
+            {
+                _outputHelper.WriteLine($"JSON parsing failed in '{filepath}' at line {ex.LineNumber}: {ex.Message}");
+                throw;
+            }
+
+            Assert.NotNull(c);
+            carts.Add(c);
         }
 
-        Assert.NotNull(c);
-        return c;
+        return carts;
     }
 
     [Fact]
     public void SumCartsTest()
     {
         
-        var carts = new List<Cart> { cart };
         var calculator = new Calculator();
         var total = calculator.SumCarts(carts);
 
-        _outputHelper.WriteLine($"Total: {total}");
+        foreach (var cart in carts)
+        {
+            _outputHelper.WriteLine($"Cart id: {cart.GetId()}, Total: {cart.GetTotal()}");
+        }
+
+        _outputHelper.WriteLine($"Total sum: {total}");
         
         Assert.True(total >= 0);
     }
@@ -57,6 +74,7 @@ public class UnitTest1
     [Fact]
     public void ModelsAreAppliedTest()
     {
+        var cart = carts.FirstOrDefault();
         Assert.NotNull(cart);
         Assert.Equal(typeof(Cart), cart.GetType());
         _outputHelper.WriteLine($"Cart is {cart.GetType()}");
